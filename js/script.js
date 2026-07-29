@@ -8,16 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
     initCustomCursor();
     initHeroParticles();
     initCategoryFilters();
+    initCatalogTabs();
     initCustomizerWizard();
     initMobileMenu();
     initTiltEffect();
     initScrollObserver();
+    initChatbotWidget();
+    initProductModal();
 });
 
 /* --------------------------------------------------------------------------
    1. CUSTOM CURSOR & MAGNETIC EFFECT
    -------------------------------------------------------------------------- */
 function initCustomCursor() {
+    if ('ontouchstart' in window || navigator.maxTouchPoints > 0) return;
     let cursor = document.querySelector('.custom-cursor');
     let follower = document.querySelector('.custom-cursor-follower');
 
@@ -458,12 +462,12 @@ function renderWizardStep(step) {
     container.innerHTML = html;
 }
 
-window.selectOption = function(field, val) {
+window.selectOption = function (field, val) {
     wizardData[field] = val;
     renderWizardStep(currentStep);
 };
 
-window.toggleProduct = function(prod) {
+window.toggleProduct = function (prod) {
     const idx = wizardData.products.indexOf(prod);
     if (idx > -1) {
         if (wizardData.products.length > 1) wizardData.products.splice(idx, 1);
@@ -473,21 +477,21 @@ window.toggleProduct = function(prod) {
     renderWizardStep(currentStep);
 };
 
-window.nextWizardStep = function() {
+window.nextWizardStep = function () {
     if (currentStep < 5) {
         currentStep++;
         renderWizardStep(currentStep);
     }
 };
 
-window.prevWizardStep = function() {
+window.prevWizardStep = function () {
     if (currentStep > 1) {
         currentStep--;
         renderWizardStep(currentStep);
     }
 };
 
-window.saveNoteAndNext = function() {
+window.saveNoteAndNext = function () {
     const noteEl = document.getElementById('personal-note-input');
     if (noteEl) {
         wizardData.personalNote = noteEl.value.trim();
@@ -495,28 +499,42 @@ window.saveNoteAndNext = function() {
     nextWizardStep();
 };
 
-window.dispatchWhatsAppOrder = function() {
-    const text = `Hello SG Chocochii & Packers! ✨%0A%0AI would like to place a Bespoke Order:%0A%0A🎁 *Category:* ${wizardData.occasion}%0A🏷️ *Budget Tier:* ${wizardData.budget}%0A🍫 *Products Selected:* ${wizardData.products.join(', ')}%0A🎨 *Packaging Finish:* ${wizardData.boxColor}%0A${wizardData.personalNote ? `📜 *Gold Foil Note:* "${wizardData.personalNote}"%0A` : ''}%0APlease connect with me to finalize design and dispatch details.`;
-    window.open(`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${text}`, '_blank');
+window.dispatchWhatsAppOrder = function () {
+    try {
+        const text = `Hello SG Chocochii & Packers! ✨%0A%0AI would like to place a Bespoke Order:%0A%0A🎁 *Category:* ${wizardData.occasion}%0A🏷️ *Budget Tier:* ${wizardData.budget}%0A🍫 *Products Selected:* ${wizardData.products.join(', ')}%0A🎨 *Packaging Finish:* ${wizardData.boxColor}%0A${wizardData.personalNote ? `📜 *Gold Foil Note:* "${wizardData.personalNote}"%0A` : ''}%0APlease connect with me to finalize design and dispatch details.`;
+        window.open(`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    } catch (err) {
+        console.error('[SG Chocochii Error in dispatchWhatsAppOrder]:', err);
+    }
 };
 
 /* --------------------------------------------------------------------------
    6. MOBILE NAVIGATION MENU
    -------------------------------------------------------------------------- */
 function initMobileMenu() {
-    const toggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('nav-menu');
+    try {
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('nav-menu');
 
-    if (toggle && menu) {
-        toggle.addEventListener('click', () => {
-            menu.classList.toggle('active');
-        });
-
-        menu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.remove('active');
+        if (toggle && menu) {
+            toggle.addEventListener('click', () => {
+                const isActive = menu.classList.toggle('active');
+                toggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+                toggle.innerHTML = isActive ? '✕' : '☰';
+                document.body.style.overflow = isActive ? 'hidden' : '';
             });
-        });
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('active');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    toggle.innerHTML = '☰';
+                    document.body.style.overflow = '';
+                });
+            });
+        }
+    } catch (err) {
+        console.error('[SG Chocochii Error in initMobileMenu]:', err);
     }
 }
 
@@ -539,11 +557,347 @@ function initScrollObserver() {
         });
     }, observerOptions);
 
-    const revealElements = document.querySelectorAll('.glass-card, .apple-card, .section-header, .step-card, .why-card, .review-card');
+    const revealElements = document.querySelectorAll('.glass-card, .apple-card, .section-header, .step-card, .why-card, .review-card, .catalog-preview-card, .catalog-info-card');
     revealElements.forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
         observer.observe(el);
     });
+}
+
+/* --------------------------------------------------------------------------
+   8. INTERACTIVE CATALOG & LOOKBOOK PREVIEW TABS
+   -------------------------------------------------------------------------- */
+function initCatalogTabs() {
+    const tabs = document.querySelectorAll('.catalog-tab');
+    const previewImg = document.getElementById('catalog-preview-img');
+    const badgeTitle = document.getElementById('catalog-badge-title');
+    const badgeSub = document.getElementById('catalog-badge-sub');
+
+    if (!tabs.length || !previewImg) return;
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            const imgSrc = tab.getAttribute('data-catalog-img');
+            const title = tab.getAttribute('data-catalog-title');
+            const count = tab.getAttribute('data-catalog-count');
+            const price = tab.getAttribute('data-catalog-price');
+
+            previewImg.style.opacity = '0.3';
+            previewImg.style.transform = 'scale(0.96)';
+
+            setTimeout(() => {
+                if (imgSrc) previewImg.src = imgSrc;
+                if (badgeTitle && title) badgeTitle.textContent = title;
+                if (badgeSub && count && price) badgeSub.textContent = `${count} • ${price}`;
+                previewImg.style.opacity = '1';
+                previewImg.style.transform = 'scale(1)';
+            }, 300);
+        });
+    });
+}
+
+
+/* --------------------------------------------------------------------------
+   9. LUXURY AI CONCIERGE CHATBOT WIDGET
+   -------------------------------------------------------------------------- */
+function initChatbotWidget() {
+    if (document.querySelector('.chatbot-container')) return;
+
+    const container = document.createElement('div');
+    container.className = 'chatbot-container';
+    container.innerHTML = `
+        <button class="chatbot-toggle-btn" id="chatbot-toggle-btn" aria-label="Toggle AI Concierge">
+            <span class="chatbot-toggle-icon">🤖</span>
+            <span>Chocochii Concierge</span>
+        </button>
+
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-title-group">
+                    <div class="chatbot-avatar">👑</div>
+                    <div>
+                        <div class="chatbot-name">SG Chocochii AI</div>
+                        <div class="chatbot-status">Online • Luxury Concierge</div>
+                    </div>
+                </div>
+                <button class="chatbot-close-btn" id="chatbot-close-btn">&times;</button>
+            </div>
+
+            <div class="chatbot-body" id="chatbot-body">
+                <div class="chat-msg bot">
+                    Hello! ✨ I am your <strong>SG Chocochii Concierge</strong>. How may I assist you with Belgian chocolates, wedding trousseaus, or custom hampers today?
+                </div>
+                <div class="chat-chips-wrap" id="chatbot-chips">
+                    <span class="chat-chip" onclick="handleChipClick('Belgian Chocolates')">🍫 Belgian Chocolates</span>
+                    <span class="chat-chip" onclick="handleChipClick('Wedding Trousseau')">🎁 Wedding Trousseau</span>
+                    <span class="chat-chip" onclick="handleChipClick('Ring Platters')">💍 Ring Platters</span>
+                    <span class="chat-chip" onclick="handleChipClick('Pricing Tiers')">🏷️ Price Breakdown</span>
+                    <span class="chat-chip" onclick="handleChipClick('WhatsApp Concierge')">💬 WhatsApp Hotline</span>
+                </div>
+            </div>
+
+            <div class="chatbot-footer">
+                <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask about chocolates, hampers, prices..." />
+                <button class="chatbot-send-btn" id="chatbot-send-btn" aria-label="Send Message">&rarr;</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(container);
+
+    const toggleBtn = document.getElementById('chatbot-toggle-btn');
+    const closeBtn = document.getElementById('chatbot-close-btn');
+    const windowEl = document.getElementById('chatbot-window');
+    const inputEl = document.getElementById('chatbot-input');
+    const sendBtn = document.getElementById('chatbot-send-btn');
+
+    toggleBtn.addEventListener('click', () => {
+        windowEl.classList.toggle('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        windowEl.classList.remove('active');
+    });
+
+    function sendMessage() {
+        const text = inputEl.value.trim();
+        if (!text) return;
+
+        appendUserMessage(text);
+        inputEl.value = '';
+        generateBotResponse(text);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+}
+
+function appendUserMessage(text) {
+    const body = document.getElementById('chatbot-body');
+    if (!body) return;
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg user';
+    msg.textContent = text;
+    body.appendChild(msg);
+    body.scrollTop = body.scrollHeight;
+}
+
+function appendBotMessage(html) {
+    const body = document.getElementById('chatbot-body');
+    if (!body) return;
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg bot';
+    msg.innerHTML = html;
+    body.appendChild(msg);
+    body.scrollTop = body.scrollHeight;
+}
+
+function handleChipClick(chipText) {
+    appendUserMessage(chipText);
+    generateBotResponse(chipText);
+}
+
+function generateBotResponse(input) {
+    const query = input.toLowerCase();
+    setTimeout(() => {
+        if (query.includes('chocolate') || query.includes('truffle') || query.includes('praline')) {
+            appendBotMessage(`🍫 Our artisanal chocolates are crafted with <strong>100% pure single-origin Belgian cocoa butter</strong> and zero vegetable fats. Popular picks include <em>24K Gold Dark Truffles (₹1,800)</em> and <em>Hazelnut Gianduja Bonbons (₹1,650)</em>. <br><br><a href="https://wa.me/917017566166?text=Hello!%20I%20want%20to%20order%20Belgian%20Chocolates." target="_blank" style="color:var(--primary-gold-dark); font-weight:bold;">Order on WhatsApp &rarr;</a>`);
+        } else if (query.includes('wedding') || query.includes('trousseau') || query.includes('hamper')) {
+            appendBotMessage(`👑 Our <strong>Imperial Wedding Trousseau Trunks</strong> (starting ₹5,000) feature Italian velvet finishing, custom brass locks, fresh flowers, and gold monogram plaque personalization. <br><br><a href="https://wa.me/917017566166?text=Hello!%20I%20am%20interested%20in%20Wedding%20Trousseau." target="_blank" style="color:var(--primary-gold-dark); font-weight:bold;">Request Custom Quote &rarr;</a>`);
+        } else if (query.includes('ring') || query.includes('platter') || query.includes('engagement')) {
+            appendBotMessage(`💍 Our <strong>Bespoke Ring Platters</strong> (starting ₹2,800) include velvet tray bases, crystal ring holders, and laser-engraved acrylic name tags with wedding date customization.`);
+        } else if (query.includes('price') || query.includes('cost') || query.includes('rate') || query.includes('tier')) {
+            appendBotMessage(`🏷️ <strong>Luxury Box Pricing:</strong><br>• Box of 8 Truffles: ₹1,150<br>• Royal Box of 16: ₹2,200<br>• Imperia Chest (24 Pcs): ₹3,500<br>• Bulk Wedding Favors: ₹380 / unit`);
+        } else if (query.includes('whatsapp') || query.includes('order') || query.includes('contact') || query.includes('phone')) {
+            appendBotMessage(`💬 Connect directly with our master atelier concierge on WhatsApp at <strong>+91 7017566166</strong> for instant dispatch & custom quotes.<br><br><a href="https://wa.me/917017566166?text=Hello%20SG%20Chocochii%20Concierge!" target="_blank" style="color:var(--primary-gold-dark); font-weight:bold;">Chat on WhatsApp Hotline &rarr;</a>`);
+        } else {
+            appendBotMessage(`✨ Thank you for reaching out! We customize every box, cocoa percentage, velvet color, and gold monogram. <br><br>Would you like to speak directly with our concierge? <a href="https://wa.me/917017566166?text=Hello%20SG%20Chocochii!%20I%20need%20assistance." target="_blank" style="color:var(--primary-gold-dark); font-weight:bold;">Chat on WhatsApp (+91 7017566166) &rarr;</a>`);
+        }
+    }, 400);
+}
+
+/* --------------------------------------------------------------------------
+   10. PRODUCT PHOTO CARD LIGHTBOX MODAL WITH WHATSAPP INTEGRATION 
+   -------------------------------------------------------------------------- */
+function initProductModal() {
+    try {
+        let modalBackdrop = document.getElementById('product-photo-modal');
+    if (!modalBackdrop) {
+        modalBackdrop = document.createElement('div');
+        modalBackdrop.id = 'product-photo-modal';
+        modalBackdrop.className = 'product-modal-backdrop';
+        modalBackdrop.innerHTML = `
+            <div class="product-modal-card">
+                <button class="product-modal-close" id="product-modal-close-btn" aria-label="Close modal">&times;</button>
+                <div class="product-modal-grid">
+                    <!-- LEFT: UNCROPPED WHOLE PHOTO VIEW -->
+                    <div class="product-modal-img-col">
+                        <div class="product-modal-img-wrapper" id="product-modal-img-wrapper">
+                            <img id="product-modal-img" src="" alt="Whole Product Photo" class="product-modal-img">
+                        </div>
+                        <span id="product-modal-price" class="product-modal-price-badge"></span>
+                        <span class="full-photo-hint" id="photo-zoom-toggle">🔍 Click Image to Zoom Photo</span>
+                    </div>
+
+                    <!-- RIGHT: FULL PRODUCT INFORMATION PANEL -->
+                    <div class="product-modal-info-col">
+                        <div class="product-modal-header">
+                            <span id="product-modal-category" class="product-modal-cat-tag">✨ SG CHOCOCHII MASTER CATALOG</span>
+                            <div id="product-modal-badge" class="product-modal-suggestion-badge"></div>
+                        </div>
+
+                        <h2 id="product-modal-title" class="product-modal-title">Product Title</h2>
+                        <p id="product-modal-desc" class="product-modal-desc">Full product description...</p>
+
+                        <!-- FULL SPECIFICATIONS & HIGHLIGHTS -->
+                        <div class="product-modal-specs-box">
+                            <div class="specs-box-title">👑 Atelier Details & Specs</div>
+                            <span id="product-modal-specs" class="product-modal-specs"></span>
+                            <div class="specs-matrix">
+                                <span class="spec-chip">🍫 100% Belgian Cocoa</span>
+                                <span class="spec-chip">👑 Italian Velvet &amp; Brass</span>
+                                <span class="spec-chip">✨ Custom Monogram Foil</span>
+                                <span class="spec-chip">🚚 Express Cold Shipping</span>
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="product-modal-actions">
+                            <a id="product-modal-wa-btn" href="#" target="_blank" class="product-modal-btn-wa">
+                                <span>Contact &amp; Order on WhatsApp</span> 💬
+                            </a>
+                            <button id="product-modal-customize-btn" class="product-modal-btn-cust">
+                                <span>Customize This Item in Wizard</span> ✨
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalBackdrop);
+    }
+
+    const closeBtn = document.getElementById('product-modal-close-btn');
+    const modalImg = document.getElementById('product-modal-img');
+    const imgWrapper = document.getElementById('product-modal-img-wrapper');
+    const photoZoomToggle = document.getElementById('photo-zoom-toggle');
+    const modalPrice = document.getElementById('product-modal-price');
+    const modalCategory = document.getElementById('product-modal-category');
+    const modalBadge = document.getElementById('product-modal-badge');
+    const modalTitle = document.getElementById('product-modal-title');
+    const modalDesc = document.getElementById('product-modal-desc');
+    const modalSpecs = document.getElementById('product-modal-specs');
+    const modalWaBtn = document.getElementById('product-modal-wa-btn');
+    const modalCustBtn = document.getElementById('product-modal-customize-btn');
+
+    function closeModal() {
+        modalBackdrop.classList.remove('active');
+        if (imgWrapper) imgWrapper.classList.remove('zoomed');
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    if (modalImg && imgWrapper) {
+        const toggleZoom = () => {
+            imgWrapper.classList.toggle('zoomed');
+            if (photoZoomToggle) {
+                photoZoomToggle.textContent = imgWrapper.classList.contains('zoomed')
+                    ? '🔍 Click to Shrink View'
+                    : '🔍 Click Image to Zoom Photo';
+            }
+        };
+        modalImg.addEventListener('click', toggleZoom);
+        if (photoZoomToggle) photoZoomToggle.addEventListener('click', toggleZoom);
+    }
+
+    const cards = document.querySelectorAll('.catalog-card, .apple-card');
+    cards.forEach(card => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, .direct-wa-btn, .open-customizer-btn')) {
+                return;
+            }
+
+            const imgEl = card.querySelector('img');
+            const imgSrc = imgEl ? imgEl.src : '';
+            const title = card.getAttribute('data-product') ||
+                card.getAttribute('data-product-name') ||
+                card.querySelector('.card-title')?.textContent ||
+                card.querySelector('.product-title')?.textContent ||
+                'SG Chocochii Luxury Confectionery';
+
+            const price = card.getAttribute('data-price') ||
+                card.querySelector('.card-price-tag')?.textContent ||
+                card.querySelector('.price-badge')?.textContent ||
+                'Starting ₹2,500';
+
+            const categoryAttr = card.getAttribute('data-category') || 'Master Collection';
+            const catTag = card.querySelector('.product-category-tag')?.textContent ||
+                `✨ COLLECTION: ${categoryAttr.toUpperCase()}`;
+
+            const badgeText = card.querySelector('.suggestion-badge')?.textContent || '';
+
+            const desc = card.querySelector('.card-desc')?.textContent ||
+                card.querySelector('.product-desc')?.textContent ||
+                'Handcrafted with pure Belgian couverture chocolate, grade-A dry fruits, and bespoke Italian velvet packaging.';
+
+            const specs = card.querySelector('.card-specs')?.textContent ||
+                '👑 Includes: Handcrafted Luxury Packaging, Artisanal Delights, Gold Plaque & Custom Foil Note';
+
+            if (modalImg && imgSrc) modalImg.src = imgSrc;
+            if (modalTitle) modalTitle.textContent = title;
+            if (modalPrice) modalPrice.textContent = price;
+            if (modalCategory) modalCategory.textContent = catTag;
+            if (modalBadge) {
+                if (badgeText) {
+                    modalBadge.textContent = badgeText;
+                    modalBadge.style.display = 'inline-block';
+                } else {
+                    modalBadge.style.display = 'none';
+                }
+            }
+            if (modalDesc) modalDesc.textContent = desc;
+            if (modalSpecs) modalSpecs.textContent = specs;
+
+            const waNumber = "917017566166";
+            const waMsg = encodeURIComponent(`Hello SG Chocochii & Packers! ✨\n\nI am interested in ordering:\n🎁 *Product:* ${title}\n🏷️ *Price:* ${price}\n\nPlease share design options, velvet swatches, and dispatch details.`);
+            if (modalWaBtn) {
+                modalWaBtn.href = `https://wa.me/${waNumber}?text=${waMsg}`;
+            }
+
+            if (modalCustBtn) {
+                modalCustBtn.onclick = () => {
+                    closeModal();
+                    const customizerModal = document.getElementById('customizer-modal');
+                    if (customizerModal) {
+                        wizardData.occasion = `Custom ${title}`;
+                        customizerModal.classList.add('active');
+                        renderWizardStep(1);
+                    } else {
+                        window.location.href = `index.html#customization`;
+                    }
+                };
+            }
+
+            if (imgWrapper) imgWrapper.classList.remove('zoomed');
+            if (photoZoomToggle) photoZoomToggle.textContent = '🔍 Click Image to Zoom Photo';
+
+            modalBackdrop.classList.add('active');
+        });
+    });
+    } catch (err) {
+        console.error('[SG Chocochii Error in initProductModal]:', err);
+    }
 }
