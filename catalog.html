@@ -9,17 +9,30 @@
         content="Official 2026 Master Lookbook & Catalog for SG Chocochii & Packers - Handcrafted Belgian Chocolates, Artisanal Truffles, Wedding Trousseaus, Ring Platters, Gourmet Dry Fruits, and Luxury Packaging.">
     <meta name="author" content="Akshat Sharma">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
         :root {
-            --gold: #D4AF37;
-            --gold-light: #F3E5AB;
-            --gold-dark: #AA7C11;
-            --bg-dark: #0E0906;
-            --bg-card: #170F0B;
-            --text-light: #F7EFE2;
-            --text-muted: #C4B6A5;
-            --border-gold: rgba(212, 175, 55, 0.35);
+            --bg-base: #F7F4EF;
+            --bg-cream-silk: linear-gradient(135deg, #FFFDF9 0%, #F6EFE6 50%, #F4EBE0 100%);
+            --bg-card: rgba(255, 255, 255, 0.78);
+            --bg-card-hover: rgba(255, 255, 255, 0.95);
+
+            --gold: #C8A15A;
+            --gold-light: #F3E7CA;
+            --gold-dark: #A8813E;
+            --gold-glow: #D4AF37;
+
+            --text-dark: #2C1E15;
+            --text-body: #4B3425;
+            --text-muted: #7A6354;
+
+            --border-gold: rgba(200, 161, 90, 0.35);
+            --border-gold-dark: rgba(168, 129, 62, 0.55);
+            --glass-shadow: 0 15px 45px rgba(75, 52, 37, 0.08);
+            --glass-shadow-hover: 0 25px 65px rgba(75, 52, 37, 0.16);
+
+            --font-heading: 'Playfair Display', 'Cinzel', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
 
         * {
@@ -29,10 +42,11 @@
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: radial-gradient(circle at 50% 0%, #24140B 0%, #0E0906 100%);
-            background-color: #0E0906;
-            color: var(--text-light);
+            font-family: var(--font-body);
+            background: var(--bg-base);
+            background-image: var(--bg-cream-silk);
+            background-attachment: fixed;
+            color: var(--text-body);
             line-height: 1.6;
             padding-bottom: 60px;
             -webkit-print-color-adjust: exact;
@@ -44,13 +58,15 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(14, 9, 6, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(247, 244, 239, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border-gold);
             padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 4px 25px rgba(75, 52, 37, 0.06);
         }
 
         .brand-logo-group {
@@ -63,20 +79,20 @@
         .brand-logo-img {
             height: 48px;
             width: auto;
-            filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.4));
+            filter: drop-shadow(0 4px 10px rgba(200, 161, 90, 0.35));
         }
 
         .brand-title {
             font-family: 'Cinzel', serif;
             font-size: 1.25rem;
             font-weight: 800;
-            color: #FFF;
+            color: var(--text-dark);
             letter-spacing: 2px;
         }
 
         .brand-sub {
             font-size: 0.7rem;
-            color: var(--gold);
+            color: var(--gold-dark);
             letter-spacing: 3px;
             text-transform: uppercase;
         }
@@ -88,15 +104,15 @@
         }
 
         .btn-pdf-action {
-            background: linear-gradient(135deg, #D4AF37, #AA7C11);
-            color: #0E0906;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #FFFFFF;
             font-weight: 700;
             font-size: 0.88rem;
             padding: 10px 22px;
             border-radius: 50px;
             border: none;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 6px 20px rgba(168, 129, 62, 0.28);
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
@@ -105,13 +121,13 @@
 
         .btn-pdf-action:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
-            background: linear-gradient(135deg, #F3E5AB, #D4AF37);
+            box-shadow: 0 10px 28px rgba(168, 129, 62, 0.45);
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
         }
 
         .btn-wa-action {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--gold-light);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
             border: 1px solid var(--border-gold);
             font-weight: 600;
             font-size: 0.88rem;
@@ -119,16 +135,18 @@
             border-radius: 50px;
             text-decoration: none;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(75, 52, 37, 0.05);
         }
 
         .btn-wa-action:hover {
-            background: rgba(212, 175, 55, 0.25);
-            color: #FFF;
+            background: var(--gold-dark);
+            color: #FFFFFF;
+            border-color: var(--gold-dark);
         }
 
         /* PAGE CONTAINER */
         .catalog-container {
-            max-width: 1060px;
+            max-width: 1100px;
             margin: 30px auto 0 auto;
             padding: 0 20px;
         }
@@ -144,21 +162,27 @@
         .header-badge {
             font-family: 'Cinzel', serif;
             font-size: 0.78rem;
-            letter-spacing: 4px;
-            color: var(--gold);
+            letter-spacing: 3px;
+            color: var(--gold-dark);
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
             display: inline-block;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border-gold);
+            padding: 6px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(200, 161, 90, 0.08);
+            font-weight: 700;
         }
 
         .header-title {
-            font-family: 'Cinzel', serif;
-            font-size: 2.6rem;
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 5vw, 2.7rem);
             font-weight: 800;
-            color: #FFF;
-            letter-spacing: 1.5px;
+            color: var(--text-dark);
+            letter-spacing: 1px;
             margin-bottom: 12px;
-            line-height: 1.15;
+            line-height: 1.18;
         }
 
         .header-subtitle {
@@ -173,18 +197,19 @@
         .seals-bar {
             display: flex;
             justify-content: space-around;
-            background: var(--bg-card);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-gold);
             padding: 14px 20px;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 36px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--glass-shadow);
         }
 
         .seal-item {
-            font-size: 0.85rem;
-            color: var(--gold);
-            font-weight: 600;
+            font-size: 0.86rem;
+            color: var(--gold-dark);
+            font-weight: 700;
             letter-spacing: 0.5px;
         }
 
@@ -194,21 +219,13 @@
             gap: 16px;
             justify-content: space-between;
             align-items: center;
-            background: rgba(23, 15, 11, 0.85);
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
             border: 1px solid var(--border-gold);
             border-radius: 50px;
             padding: 10px 22px;
-            margin-bottom: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        @media (max-width: 650px) {
-            .catalog-controls-bar {
-                flex-direction: column;
-                border-radius: 18px;
-                padding: 12px;
-            }
+            margin-bottom: 24px;
+            box-shadow: var(--glass-shadow);
         }
 
         .search-input-group {
@@ -221,22 +238,23 @@
 
         .search-icon {
             font-size: 1.1rem;
-            color: var(--gold);
+            color: var(--gold-dark);
         }
 
         .catalog-search-input {
             background: transparent;
             border: none;
             outline: none;
-            color: var(--text-light);
+            color: var(--text-dark);
             font-family: inherit;
             font-size: 0.92rem;
             width: 100%;
+            font-weight: 500;
         }
 
         .catalog-search-input::placeholder {
             color: var(--text-muted);
-            opacity: 0.75;
+            opacity: 0.8;
         }
 
         .sort-group {
@@ -247,21 +265,23 @@
         }
 
         .sort-label {
-            font-size: 0.82rem;
-            color: var(--gold);
-            font-weight: 600;
+            font-size: 0.84rem;
+            color: var(--gold-dark);
+            font-weight: 700;
         }
 
         .catalog-sort-select {
-            background: rgba(14, 9, 6, 0.95);
-            color: var(--text-light);
+            background: #FFFDF9;
+            color: var(--text-dark);
             border: 1px solid var(--border-gold);
-            padding: 6px 14px;
+            padding: 6px 16px;
             border-radius: 50px;
             font-family: inherit;
             font-size: 0.84rem;
             outline: none;
             cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(75, 52, 37, 0.05);
         }
 
         /* CATEGORY FILTER TABS FOR WEB */
@@ -274,35 +294,38 @@
         }
 
         .filter-tab {
-            background: rgba(23, 15, 11, 0.9);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-gold);
-            color: var(--text-muted);
+            color: var(--text-body);
             padding: 8px 18px;
             border-radius: 50px;
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(75, 52, 37, 0.04);
         }
 
         .filter-tab.active, .filter-tab:hover {
-            background: var(--gold);
-            color: #0E0906;
-            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #FFFFFF;
+            border-color: var(--gold-dark);
             font-weight: 700;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 6px 20px rgba(168, 129, 62, 0.3);
         }
 
         /* CATALOG PRODUCT GRID */
         .catalog-section-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
-            color: var(--gold);
-            border-bottom: 1px solid var(--border-gold);
+            font-family: var(--font-heading);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-gold);
             padding-bottom: 8px;
             margin-bottom: 24px;
             margin-top: 40px;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
         .product-grid {
@@ -313,32 +336,34 @@
 
         .catalog-card {
             background: var(--bg-card);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-gold);
-            border-radius: 8px;
-            padding: 18px;
+            border-radius: 16px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             position: relative;
-            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            box-shadow: var(--glass-shadow);
         }
 
         .catalog-card:hover {
+            background: var(--bg-card-hover);
             transform: translateY(-6px);
-            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 175, 55, 0.3);
-            border-color: var(--gold);
+            box-shadow: var(--glass-shadow-hover), 0 0 25px rgba(200, 161, 90, 0.2);
+            border-color: var(--gold-dark);
         }
 
         .card-img-box {
             position: relative;
             width: 100%;
-            height: 155px;
-            border-radius: 6px;
+            height: 165px;
+            border-radius: 12px;
             overflow: hidden;
             border: 1px solid var(--border-gold);
             margin-bottom: 14px;
-            background-color: #090503;
+            background-color: #F4EBE0;
         }
 
         .card-img-box img {
@@ -357,48 +382,49 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: linear-gradient(135deg, #D4AF37, #AA7C11);
-            color: #0E0906;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #FFFFFF;
             font-weight: 800;
             font-size: 0.82rem;
-            padding: 4px 12px;
+            padding: 5px 14px;
             border-radius: 50px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 12px rgba(75, 52, 37, 0.25);
             letter-spacing: 0.5px;
             z-index: 2;
         }
 
         .suggestion-badge {
             display: inline-block;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 600;
-            color: var(--gold);
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 3px 10px;
+            color: var(--gold-dark);
+            background: rgba(200, 161, 90, 0.12);
+            border: 1px solid var(--border-gold);
+            padding: 4px 12px;
             border-radius: 50px;
             margin-bottom: 8px;
         }
 
         .card-title {
-            font-family: 'Cinzel', serif;
-            font-size: 1.08rem;
-            color: #FFF;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            color: var(--text-dark);
             font-weight: 700;
             margin-bottom: 6px;
         }
 
         .card-desc {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             color: var(--text-muted);
-            line-height: 1.48;
-            margin-bottom: 10px;
+            line-height: 1.5;
+            margin-bottom: 12px;
         }
 
         .card-specs {
-            font-size: 0.76rem;
-            color: var(--gold-light);
-            border-top: 1px dashed rgba(212, 175, 55, 0.25);
+            font-size: 0.78rem;
+            color: var(--gold-dark);
+            font-weight: 600;
+            border-top: 1px dashed var(--border-gold);
             padding-top: 8px;
             margin-top: auto;
         }
@@ -407,33 +433,33 @@
         .pricing-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 16px;
-            font-size: 0.85rem;
-            background: var(--bg-card);
+            font-size: 0.86rem;
+            background: rgba(255, 255, 255, 0.78);
             border: 1px solid var(--border-gold);
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: var(--glass-shadow);
         }
 
         .pricing-table th {
-            background: rgba(212, 175, 55, 0.18);
-            color: var(--gold);
-            font-family: 'Cinzel', serif;
-            font-size: 0.9rem;
-            padding: 12px 14px;
+            background: rgba(200, 161, 90, 0.16);
+            color: var(--text-dark);
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 700;
+            padding: 14px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border-gold);
         }
 
         .pricing-table td {
-            padding: 12px 14px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
-            color: var(--text-light);
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(200, 161, 90, 0.15);
+            color: var(--text-body);
         }
 
         .pricing-table tr:hover {
-            background: rgba(212, 175, 55, 0.05);
+            background: rgba(200, 161, 90, 0.08);
         }
 
         /* 5-STEP BESPOKE MATRIX */
@@ -445,29 +471,31 @@
         }
 
         .step-card {
-            background: var(--bg-card);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-gold);
-            padding: 14px 10px;
+            padding: 16px 12px;
             text-align: center;
-            border-radius: 6px;
+            border-radius: 12px;
+            box-shadow: var(--glass-shadow);
         }
 
         .step-num {
             font-family: 'Cinzel', serif;
-            font-size: 1.1rem;
-            color: var(--gold);
+            font-size: 1.2rem;
+            color: var(--gold-dark);
             font-weight: 800;
         }
 
         .step-title {
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 700;
-            color: #FFF;
+            color: var(--text-dark);
             margin: 4px 0;
         }
 
         .step-desc {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
 
@@ -479,25 +507,246 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.83rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
         }
 
         .footer-brand strong {
-            color: var(--gold);
+            color: var(--gold-dark);
+        }
+
+        /* ==========================================================================
+           LUXURY MOBILE RESPONSIVE MEDIA QUERIES (320px - 768px)
+           ========================================================================== */
+        
+        .pricing-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            margin-top: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .pricing-table-wrap .pricing-table {
+            border: none;
+            margin-top: 0;
+            box-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 40px;
+            }
+
+            .catalog-nav {
+                padding: 10px 16px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .brand-logo-img {
+                height: 38px;
+            }
+
+            .brand-title {
+                font-size: 1.05rem;
+                letter-spacing: 1.5px;
+            }
+
+            .brand-sub {
+                font-size: 0.62rem;
+                letter-spacing: 2px;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+            }
+
+            .btn-pdf-action, .btn-wa-action {
+                flex: 1;
+                justify-content: center;
+                text-align: center;
+                font-size: 0.78rem;
+                padding: 8px 12px;
+            }
+
+            .catalog-container {
+                margin-top: 15px;
+                padding: 0 14px;
+            }
+
+            .editorial-header {
+                padding: 20px 10px;
+                margin-bottom: 22px;
+            }
+
+            .header-badge {
+                font-size: 0.72rem;
+                letter-spacing: 2px;
+            }
+
+            .header-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+                line-height: 1.2;
+            }
+
+            .header-subtitle {
+                font-size: 0.88rem;
+            }
+
+            .seals-bar {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px 12px;
+                padding: 12px 14px;
+                margin-bottom: 25px;
+                text-align: center;
+            }
+
+            .seal-item {
+                font-size: 0.78rem;
+            }
+
+            .catalog-controls-bar {
+                flex-direction: column;
+                border-radius: 16px;
+                padding: 12px 14px;
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .search-input-group {
+                width: 100%;
+                background: rgba(14, 9, 6, 0.6);
+                padding: 8px 14px;
+                border-radius: 50px;
+                border: 1px solid var(--border-gold);
+            }
+
+            .sort-group {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .catalog-sort-select {
+                flex: 1;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .filter-bar {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 8px;
+                margin-bottom: 25px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+                scrollbar-color: var(--gold) transparent;
+            }
+
+            .filter-bar::-webkit-scrollbar {
+                height: 3px;
+            }
+
+            .filter-bar::-webkit-scrollbar-thumb {
+                background: var(--gold);
+                border-radius: 10px;
+            }
+
+            .filter-tab {
+                flex-shrink: 0;
+                padding: 7px 15px;
+                font-size: 0.78rem;
+                white-space: nowrap;
+            }
+
+            .catalog-section-title {
+                font-size: 1.25rem;
+                margin-top: 30px;
+                margin-bottom: 18px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .catalog-card {
+                padding: 16px;
+                border-radius: 12px;
+            }
+
+            .card-img-box {
+                height: 210px;
+                border-radius: 8px;
+                margin-bottom: 12px;
+            }
+
+            .card-title {
+                font-size: 1.15rem;
+            }
+
+            .card-desc {
+                font-size: 0.86rem;
+                line-height: 1.48;
+            }
+
+            .card-price-tag {
+                font-size: 0.82rem;
+                padding: 5px 14px;
+            }
+
+            .suggestion-badge {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .catalog-footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+                margin-top: 35px;
+                padding-top: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .card-img-box {
+                height: 185px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* PRINT STYLES FOR EXACT CLEAN PDF GENERATION */
         @media print {
             @page {
                 size: A4 portrait;
-                margin: 8mm 10mm 10mm 10mm;
+                margin: 10mm 10mm 12mm 10mm;
             }
 
             html, body {
                 background: #0E0906 !important;
                 background-color: #0E0906 !important;
                 color: #F7EFE2 !important;
+                font-size: 11pt !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 -webkit-print-color-adjust: exact !important;
@@ -507,51 +756,114 @@
             /* HIDE ALL WEB NAV & ACTION BUTTONS IN PDF */
             .catalog-nav,
             .filter-bar,
+            .catalog-controls-bar,
             .btn-pdf-action,
             .btn-wa-action,
             .no-print,
+            .chatbot-widget-container,
+            .chatbot-trigger-btn,
             button {
                 display: none !important;
             }
 
             .catalog-container {
-                background: #0E0906 !important;
-                background-color: #0E0906 !important;
                 max-width: 100% !important;
                 margin: 0 !important;
-                padding: 10px !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
+                padding: 0 !important;
+                background: transparent !important;
             }
 
+            /* PAGE 1 LOOKBOOK BRAND CREST HEADER */
             .editorial-header {
                 padding: 10px 0 20px 0 !important;
+                border-bottom: 2px solid #D4AF37 !important;
+                margin-bottom: 25px !important;
+                text-align: center !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .header-badge {
+                font-size: 0.75rem !important;
+                letter-spacing: 3px !important;
+                color: #D4AF37 !important;
+                text-transform: uppercase !important;
             }
 
             .header-title {
-                font-size: 2.1rem !important;
-                color: #D4AF37 !important;
+                font-size: 2.4rem !important;
+                font-weight: 800 !important;
+                color: #FFFFFF !important;
+                letter-spacing: 2px !important;
+                margin: 6px 0 !important;
             }
 
-            .seals-bar, .pricing-table, .step-card {
+            .header-subtitle {
+                font-size: 0.95rem !important;
+                color: #C4B6A5 !important;
+            }
+
+            .seals-bar {
+                display: flex !important;
+                justify-content: space-around !important;
                 background: #170F0B !important;
-                background-color: #170F0B !important;
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
+                border: 1px solid #D4AF37 !important;
+                padding: 10px 15px !important;
+                border-radius: 6px !important;
+                margin-bottom: 30px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
             }
 
+            .seal-item {
+                font-size: 0.8rem !important;
+                color: #D4AF37 !important;
+                font-weight: 600 !important;
+            }
+
+            /* HEADING-WISE SECTION TITLES */
+            .catalog-section-title {
+                font-family: 'Cinzel', serif !important;
+                font-size: 1.45rem !important;
+                font-weight: 700 !important;
+                color: #D4AF37 !important;
+                border-bottom: 2px solid #D4AF37 !important;
+                padding-bottom: 8px !important;
+                margin-top: 35px !important;
+                margin-bottom: 20px !important;
+                letter-spacing: 1px !important;
+                page-break-before: always !important;
+                break-before: page !important;
+                page-break-after: avoid !important;
+                break-after: avoid-page !important;
+            }
+
+            /* FIRST SECTION FOLLOWS HEADER ON PAGE 1 WITHOUT PAGE BREAK */
+            h2.catalog-section-title:first-of-type {
+                page-break-before: auto !important;
+                break-before: auto !important;
+                margin-top: 10px !important;
+            }
+
+            /* PRODUCT GRID & PICTURE CARDS IN PDF */
             .product-grid {
                 display: grid !important;
                 grid-template-columns: repeat(2, 1fr) !important;
-                gap: 16px !important;
+                gap: 20px !important;
+                margin-bottom: 30px !important;
+                page-break-inside: auto !important;
+                break-inside: auto !important;
             }
 
             .catalog-card {
                 background: #170F0B !important;
                 background-color: #170F0B !important;
-                border: 1px solid #3D2314 !important;
-                box-shadow: none !important;
-                transform: none !important;
+                border: 1px solid rgba(212, 175, 55, 0.5) !important;
+                border-radius: 8px !important;
+                padding: 14px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                position: relative !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
                 -webkit-print-color-adjust: exact !important;
@@ -559,19 +871,143 @@
             }
 
             .card-img-box {
-                height: 135px !important;
+                position: relative !important;
+                width: 100% !important;
+                height: 155px !important;
+                border-radius: 6px !important;
+                overflow: hidden !important;
+                border: 1px solid rgba(212, 175, 55, 0.35) !important;
+                margin-bottom: 12px !important;
+                background-color: #090503 !important;
+            }
+
+            .card-img-box img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                object-position: center !important;
             }
 
             .card-price-tag {
                 background: #D4AF37 !important;
                 color: #0E0906 !important;
-                font-weight: bold !important;
+                font-weight: 800 !important;
+                font-size: 0.82rem !important;
+                padding: 4px 12px !important;
+                border-radius: 50px !important;
                 border: 1px solid #AA7C11 !important;
+                position: absolute !important;
+                top: 8px !important;
+                right: 8px !important;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5) !important;
+                z-index: 5 !important;
             }
 
-            .pricing-table,
-            .steps-grid,
-            .seals-bar {
+            .suggestion-badge {
+                font-size: 0.73rem !important;
+                color: #F3E5AB !important;
+                background: rgba(212, 175, 55, 0.12) !important;
+                border: 1px solid rgba(212, 175, 55, 0.3) !important;
+                padding: 3px 8px !important;
+                border-radius: 4px !important;
+                margin-bottom: 8px !important;
+                display: inline-block !important;
+            }
+
+            .card-title {
+                font-family: 'Cinzel', serif !important;
+                font-size: 1.05rem !important;
+                font-weight: 700 !important;
+                color: #FFFFFF !important;
+                margin-bottom: 6px !important;
+                line-height: 1.25 !important;
+            }
+
+            .card-desc {
+                font-size: 0.8rem !important;
+                color: #C4B6A5 !important;
+                margin-bottom: 10px !important;
+                line-height: 1.4 !important;
+            }
+
+            .card-specs {
+                font-size: 0.78rem !important;
+                color: #D4AF37 !important;
+                font-weight: 600 !important;
+                margin-top: auto !important;
+                border-top: 1px dashed rgba(212, 175, 55, 0.25) !important;
+                padding-top: 6px !important;
+            }
+
+            .pricing-table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                margin-bottom: 30px !important;
+                background: #170F0B !important;
+                border: 1px solid #D4AF37 !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .pricing-table th {
+                background: rgba(212, 175, 55, 0.2) !important;
+                color: #D4AF37 !important;
+                font-family: 'Cinzel', serif !important;
+                padding: 10px 14px !important;
+                font-size: 0.85rem !important;
+                border-bottom: 1px solid #D4AF37 !important;
+                text-align: left !important;
+            }
+
+            .pricing-table td {
+                padding: 10px 14px !important;
+                font-size: 0.82rem !important;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.2) !important;
+                color: #F7EFE2 !important;
+            }
+
+            .steps-grid {
+                display: grid !important;
+                grid-template-columns: repeat(5, 1fr) !important;
+                gap: 10px !important;
+                margin-bottom: 30px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .step-card {
+                background: #170F0B !important;
+                border: 1px solid rgba(212, 175, 55, 0.4) !important;
+                padding: 12px 8px !important;
+                text-align: center !important;
+                border-radius: 6px !important;
+            }
+
+            .step-num {
+                font-size: 1.1rem !important;
+                font-weight: 800 !important;
+                color: #D4AF37 !important;
+            }
+
+            .step-title {
+                font-size: 0.82rem !important;
+                font-weight: 700 !important;
+                color: #FFF !important;
+                margin: 4px 0 !important;
+            }
+
+            .step-desc {
+                font-size: 0.7rem !important;
+                color: #C4B6A5 !important;
+            }
+
+            .catalog-footer {
+                border-top: 1px solid #D4AF37 !important;
+                padding-top: 15px !important;
+                margin-top: 30px !important;
+                font-size: 0.8rem !important;
+                color: #C4B6A5 !important;
+                text-align: center !important;
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
@@ -580,6 +1016,7 @@
                 page-break-before: always !important;
                 break-before: always !important;
             }
+
             .product-modal-backdrop {
                 display: none !important;
             }
@@ -592,7 +1029,7 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(10, 6, 4, 0.88);
+            background: rgba(44, 30, 21, 0.75);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             z-index: 10000;
@@ -611,18 +1048,18 @@
         }
 
         .product-modal-card {
-            background: linear-gradient(145deg, #1F140C, #0B0705);
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            border-radius: 20px;
+            background: linear-gradient(145deg, #FFFDF9 0%, #F6EFE6 60%, #F4EBE0 100%);
+            border: 1px solid var(--border-gold-dark);
+            border-radius: 24px;
             max-width: 980px;
             width: 94vw;
             max-height: 92vh;
             overflow-y: auto;
             position: relative;
-            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9), 0 0 45px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 35px 90px rgba(75, 52, 37, 0.25), 0 0 45px rgba(200, 161, 90, 0.2);
             transform: scale(0.92) translateY(20px);
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            color: #F7EFE2;
+            color: var(--text-dark);
         }
 
         .product-modal-backdrop.active .product-modal-card {
@@ -633,9 +1070,9 @@
             position: absolute;
             top: 16px;
             right: 18px;
-            background: rgba(212, 175, 55, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            color: #D4AF37;
+            background: rgba(200, 161, 90, 0.15);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-dark);
             font-size: 1.6rem;
             width: 42px;
             height: 42px;
@@ -650,8 +1087,8 @@
         }
 
         .product-modal-close:hover {
-            background: #D4AF37;
-            color: #0E0906;
+            background: var(--gold-dark);
+            color: #FFFFFF;
             transform: rotate(90deg);
         }
 
@@ -675,15 +1112,15 @@
             width: 100%;
             border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            background: radial-gradient(circle at center, #18100A, #060403);
+            border: 1px solid var(--border-gold);
+            background: radial-gradient(circle at center, #FFFDF9, #F4EBE0);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 350px;
             padding: 16px;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.8);
+            box-shadow: inset 0 0 30px rgba(75, 52, 37, 0.05);
         }
 
         .product-modal-img-wrapper {
@@ -709,7 +1146,7 @@
             max-height: 100% !important;
             object-fit: contain !important;
             border-radius: 8px;
-            filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85));
+            filter: drop-shadow(0 12px 28px rgba(75, 52, 37, 0.15));
             transition: transform 0.4s ease;
         }
 
@@ -720,29 +1157,29 @@
         .full-photo-hint {
             margin-top: 10px;
             font-size: 0.74rem;
-            color: #D4AF37;
+            color: var(--gold-dark);
             cursor: pointer;
             letter-spacing: 1px;
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
             transition: color 0.3s ease;
         }
 
         .full-photo-hint:hover {
-            color: #FFF;
+            color: var(--text-dark);
         }
 
         .product-modal-price-badge {
             position: absolute;
             top: 14px;
             left: 14px;
-            background: linear-gradient(135deg, #D4AF37, #AA7C11);
-            color: #0E0906;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            color: #FFFFFF;
             font-weight: 800;
             font-size: 0.92rem;
             padding: 6px 18px;
             border-radius: 50px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 6px 18px rgba(75, 52, 37, 0.2);
             letter-spacing: 0.5px;
             z-index: 2;
         }
@@ -760,7 +1197,7 @@
         .product-modal-cat-tag {
             font-size: 0.76rem;
             font-weight: 700;
-            color: #D4AF37;
+            color: var(--gold-dark);
             letter-spacing: 2px;
             text-transform: uppercase;
             display: block;
@@ -770,19 +1207,20 @@
         .product-modal-suggestion-badge {
             display: inline-block;
             font-size: 0.78rem;
-            color: #F3E5AB;
-            background: rgba(212, 175, 55, 0.15);
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--gold-dark);
+            background: rgba(200, 161, 90, 0.14);
+            border: 1px solid var(--border-gold);
             padding: 4px 12px;
             border-radius: 50px;
             margin-top: 4px;
+            font-weight: 600;
         }
 
         .product-modal-title {
-            font-family: 'Cinzel', serif;
+            font-family: var(--font-heading);
             font-size: 1.75rem;
             font-weight: 800;
-            color: #FFFFFF;
+            color: var(--text-dark);
             line-height: 1.22;
             margin-bottom: 12px;
             letter-spacing: 0.5px;
@@ -790,32 +1228,32 @@
 
         .product-modal-desc {
             font-size: 0.94rem;
-            color: #C4B6A5;
+            color: var(--text-body);
             line-height: 1.6;
             margin-bottom: 18px;
         }
 
         .product-modal-specs-box {
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px dashed rgba(212, 175, 55, 0.3);
+            background: rgba(200, 161, 90, 0.08);
+            border: 1px dashed var(--border-gold);
             border-radius: 12px;
             padding: 14px 16px;
             margin-bottom: 24px;
         }
 
         .specs-box-title {
-            font-family: 'Cinzel', serif;
+            font-family: var(--font-heading);
             font-size: 0.88rem;
             font-weight: 700;
-            color: #D4AF37;
+            color: var(--gold-dark);
             margin-bottom: 6px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 1px solid var(--border-gold);
             padding-bottom: 4px;
         }
 
         .product-modal-specs {
             font-size: 0.85rem;
-            color: #F3E5AB;
+            color: var(--text-body);
             line-height: 1.48;
             display: block;
         }
@@ -829,9 +1267,9 @@
 
         .spec-chip {
             font-size: 0.74rem;
-            background: rgba(212, 175, 55, 0.14);
-            color: #F3E5AB;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            background: rgba(200, 161, 90, 0.14);
+            color: var(--gold-dark);
+            border: 1px solid var(--border-gold);
             padding: 4px 12px;
             border-radius: 50px;
             font-weight: 600;
@@ -870,9 +1308,9 @@
         }
 
         .product-modal-btn-cust {
-            background: rgba(212, 175, 55, 0.12);
-            color: #F3E5AB;
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
+            border: 1px solid var(--border-gold);
             font-weight: 600;
             font-size: 0.92rem;
             padding: 13px 26px;
@@ -887,9 +1325,9 @@
         }
 
         .product-modal-btn-cust:hover {
-            background: rgba(212, 175, 55, 0.28);
+            background: var(--gold-dark);
             color: #FFFFFF;
-            border-color: #D4AF37;
+            border-color: var(--gold-dark);
         }
 
         /* LUXURY CHATBOT CONCIERGE WIDGET STYLES */
@@ -898,7 +1336,7 @@
             bottom: 24px;
             left: 24px;
             z-index: 9999;
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            font-family: var(--font-body);
         }
 
         @media (max-width: 600px) {
@@ -914,13 +1352,13 @@
             gap: 10px;
             padding: 12px 22px;
             border-radius: 50px;
-            background: linear-gradient(135deg, #1C120B 0%, #352115 50%, #AA7C11 100%);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            color: #FFFDF9;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+            border: 1px solid var(--border-gold);
+            color: #FFFFFF;
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(168, 129, 62, 0.35);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -928,9 +1366,9 @@
 
         .chatbot-toggle-btn:hover {
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.45);
-            border-color: #D4AF37;
-            background: linear-gradient(135deg, #2A1A10 0%, #4B3220 50%, #D4AF37 100%);
+            box-shadow: 0 15px 40px rgba(168, 129, 62, 0.5);
+            border-color: var(--gold-dark);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
         }
 
         .chatbot-toggle-icon {
@@ -1160,7 +1598,7 @@
     <!-- TOP WEB NAV WITH PDF SAVE BUTTON -->
     <nav class="catalog-nav">
         <a href="index.html" class="brand-logo-group">
-            <img src="images/LOGO.png" alt="SG Chocochii Logo" class="brand-logo-img">
+            <img src="images/brand/LOGO.png" alt="SG Chocochii Logo" class="brand-logo-img">
             <div>
                 <div class="brand-title">CHOCOCHII</div>
                 <div class="brand-sub">&amp; PACKERS ATELIER</div>
@@ -1214,11 +1652,14 @@
 
         <!-- CATEGORY FILTER TABS FOR WEB VIEW -->
         <div class="filter-bar">
-            <button class="filter-tab active" data-filter="all">✨ All Collections (20)</button>
+            <button class="filter-tab active" data-filter="all">✨ All Collections (36)</button>
             <button class="filter-tab" data-filter="truffles">🍫 Belgian Chocolates &amp; Truffles</button>
+            <button class="filter-tab" data-filter="chocolate-boxes">📦 Chocolate Boxes</button>
+            <button class="filter-tab" data-filter="dryfruit-boxes">🍱 Dry Fruit Boxes</button>
+            <button class="filter-tab" data-filter="dryfruit-plates">🍽️ Dry Fruit Platters</button>
+            <button class="filter-tab" data-filter="dryfruits">🥜 All Gourmet Dry Fruits</button>
             <button class="filter-tab" data-filter="wedding">💒 Wedding Trousseau &amp; Bridal</button>
             <button class="filter-tab" data-filter="platters">💍 Engagement Ring Platters</button>
-            <button class="filter-tab" data-filter="barks">🥜 Gourmet Barks &amp; Slabs</button>
             <button class="filter-tab" data-filter="wrapping">🎀 Packaging &amp; Wrapping Suite</button>
             <button class="filter-tab" data-filter="corporate">💼 Corporate VIP Hampers</button>
         </div>
@@ -1229,7 +1670,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Imperial Wedding Trousseau Trunk" data-price="Starting ₹5,000">
                 <div class="card-img-box">
-                    <img src="images/wedding_trousseau.png" alt="Imperial Wedding Trousseau Trunk">
+                    <img src="images/hampers/wedding_trousseau.png" alt="Imperial Wedding Trousseau Trunk">
                     <span class="card-price-tag">From ₹5,000</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Bridal Trousseau &amp; Grand Weddings</span>
@@ -1240,7 +1681,7 @@
 
             <div class="catalog-card" data-category="corporate" data-product="Opulent Executive Corporate Trunk" data-price="Starting ₹3,800">
                 <div class="card-img-box">
-                    <img src="images/corporate_gift.png" alt="Opulent Executive Corporate Trunk">
+                    <img src="images/hampers/corporate_gift.png" alt="Opulent Executive Corporate Trunk">
                     <span class="card-price-tag">From ₹3,800</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Boardroom &amp; Corporate VIPs</span>
@@ -1251,7 +1692,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Royal Velvet Festival Gift Chest" data-price="Starting ₹4,500">
                 <div class="card-img-box">
-                    <img src="images/hero_hamper.png" alt="Royal Velvet Festival Gift Chest">
+                    <img src="images/hampers/hero_hamper.png" alt="Royal Velvet Festival Gift Chest">
                     <span class="card-price-tag">From ₹4,500</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Flagship Royal Festival Gifting</span>
@@ -1262,7 +1703,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Gold Mirror & Velvet Hamper Box" data-price="Starting ₹3,200">
                 <div class="card-img-box">
-                    <img src="images/festive_box.png" alt="Gold Mirror & Velvet Hamper Box">
+                    <img src="images/hampers/festive_box.png" alt="Gold Mirror & Velvet Hamper Box">
                     <span class="card-price-tag">From ₹3,200</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Sangeet &amp; Mehendi Favours</span>
@@ -1273,7 +1714,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Grand Royal Celebration Hamper" data-price="Starting ₹4,200">
                 <div class="card-img-box">
-                    <img src="images/gift hamper.png" alt="Grand Royal Celebration Hamper">
+                    <img src="images/hampers/gift_hamper.png" alt="Grand Royal Celebration Hamper">
                     <span class="card-price-tag">From ₹4,200</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Wedding Celebrations &amp; Festival Gifting</span>
@@ -1284,7 +1725,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Majestic Gold Velvet Hamper Trunk" data-price="Starting ₹6,500">
                 <div class="card-img-box">
-                    <img src="images/gift hamper2.png" alt="Majestic Gold Velvet Hamper Trunk">
+                    <img src="images/hampers/gift_hamper2.png" alt="Majestic Gold Velvet Hamper Trunk">
                     <span class="card-price-tag">From ₹6,500</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Grand Wedding Trousseau &amp; VIP Gifting</span>
@@ -1295,7 +1736,7 @@
 
             <div class="catalog-card" data-category="wedding" data-product="Elite Bridal Trousseau Gift Crate" data-price="Starting ₹5,800">
                 <div class="card-img-box">
-                    <img src="images/gift hamper3.png" alt="Elite Bridal Trousseau Gift Crate">
+                    <img src="images/hampers/gift_hamper3.png" alt="Elite Bridal Trousseau Gift Crate">
                     <span class="card-price-tag">From ₹5,800</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Royal Bridal Trousseau &amp; Sangeet Hamper</span>
@@ -1306,7 +1747,7 @@
 
             <div class="catalog-card" data-category="corporate" data-product="Regal Crown Festive Luxury Hamper" data-price="Starting ₹4,800">
                 <div class="card-img-box">
-                    <img src="images/gift hamper4.png" alt="Regal Crown Festive Luxury Hamper">
+                    <img src="images/hampers/gift_hamper4.png" alt="Regal Crown Festive Luxury Hamper">
                     <span class="card-price-tag">From ₹4,800</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Executive Festive Gifting &amp; Celebrations</span>
@@ -1317,7 +1758,7 @@
 
             <div class="catalog-card" data-category="corporate" data-product="Signature Vintage Leatherette Hamper" data-price="Starting ₹3,950">
                 <div class="card-img-box">
-                    <img src="images/gift hamper5.png" alt="Signature Vintage Leatherette Hamper">
+                    <img src="images/hampers/gift_hamper5.png" alt="Signature Vintage Leatherette Hamper">
                     <span class="card-price-tag">From ₹3,950</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: VIP Corporate Gifting &amp; Milestones</span>
@@ -1330,13 +1771,24 @@
 
         <div class="page-break"></div>
 
-        <!-- SECTION 2: ARTISAN BELGIAN CHOCOLATES & TRUFFLES -->
-        <h2 class="catalog-section-title" style="margin-top: 10px;">2. Artisan Belgian Chocolates &amp; Truffles</h2>
+        <!-- SECTION 2: ARTISAN BELGIAN CHOCOLATES, TRUFFLES & CHOCOLATE BOXES -->
+        <h2 class="catalog-section-title" style="margin-top: 10px;">2. Artisan Belgian Chocolates, Truffles &amp; Chocolate Boxes</h2>
         <div class="product-grid">
 
-            <div class="catalog-card" data-category="truffles" data-product="24K Gold Belgian Dark Truffles" data-price="₹1,800">
+            <div class="catalog-card" data-category="truffles chocolate-boxes" data-product="Royal Brass Filigree Chocolate Box Set" data-price="Starting ₹3,500">
                 <div class="card-img-box">
-                    <img src="images/artisan_chocolates.png" alt="24K Gold Belgian Dark Truffles">
+                    <img src="images/thals_trays/thals_trays.png" alt="Royal Brass Filigree Chocolate Box Set">
+                    <span class="card-price-tag">From ₹3,500</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Royal Chocolate Gifting &amp; Festive Favours</span>
+                <h3 class="card-title">Royal Brass Filigree Chocolate Box Set</h3>
+                <p class="card-desc">Handcrafted traditional brass filigree thal box set loaded with premium Belgian chocolates, truffles, and crystal confectionery jars.</p>
+                <div class="card-specs">⚜️ Includes: 1 Brass Filigree Thal Box + 3 Crystal Chocolate Jars</div>
+            </div>
+
+            <div class="catalog-card" data-category="truffles chocolate-boxes" data-product="24K Gold Belgian Dark Truffles" data-price="₹1,800">
+                <div class="card-img-box">
+                    <img src="images/chocolates/artisan_chocolates.png" alt="24K Gold Belgian Dark Truffles">
                     <span class="card-price-tag">₹1,800 / Box 12</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Luxury Gifting &amp; Anniversaries</span>
@@ -1345,9 +1797,9 @@
                 <div class="card-specs">🍫 Cocoa: 70% Single-Origin Belgian &bull; Shelf Life: 45 Days</div>
             </div>
 
-            <div class="catalog-card" data-category="truffles" data-product="Hazelnut Gianduja Praline Bonbons" data-price="₹1,650">
+            <div class="catalog-card" data-category="truffles chocolate-boxes" data-product="Hazelnut Gianduja Praline Bonbons" data-price="₹1,650">
                 <div class="card-img-box">
-                    <img src="images/hero_hamper.png" alt="Hazelnut Gianduja Praline Bonbons">
+                    <img src="images/hampers/hero_hamper.png" alt="Hazelnut Gianduja Praline Bonbons">
                     <span class="card-price-tag">₹1,650 / Box 12</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Gourmet Connoisseurs</span>
@@ -1356,9 +1808,9 @@
                 <div class="card-specs">🌰 Filling: Piedmont Hazelnut Butter &bull; Shelf Life: 60 Days</div>
             </div>
 
-            <div class="catalog-card" data-category="truffles" data-product="Royal Rose & Cardamom Chocolates" data-price="₹1,500">
+            <div class="catalog-card" data-category="truffles chocolate-boxes" data-product="Royal Rose & Cardamom Chocolates" data-price="₹1,500">
                 <div class="card-img-box">
-                    <img src="images/wedding_trousseau.png" alt="Royal Rose & Cardamom Chocolates">
+                    <img src="images/hampers/wedding_trousseau.png" alt="Royal Rose & Cardamom Chocolates">
                     <span class="card-price-tag">₹1,500 / Box 12</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Royal Indian Wedding Favours</span>
@@ -1367,9 +1819,9 @@
                 <div class="card-specs">🌹 Infusion: Organic Damask Rose &bull; Shelf Life: 45 Days</div>
             </div>
 
-            <div class="catalog-card" data-category="truffles" data-product="Passionfruit & Mango White Truffles" data-price="₹1,700">
+            <div class="catalog-card" data-category="truffles chocolate-boxes" data-product="Passionfruit & Mango White Truffles" data-price="₹1,700">
                 <div class="card-img-box">
-                    <img src="images/festive_box.png" alt="Passionfruit & Mango White Truffles">
+                    <img src="images/hampers/festive_box.png" alt="Passionfruit & Mango White Truffles">
                     <span class="card-price-tag">₹1,700 / Box 12</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Tropical White Chocolate Lovers</span>
@@ -1380,13 +1832,13 @@
 
         </div>
 
-        <!-- SECTION 3: RING PLATTERS & TRADITIONAL THALS -->
-        <h2 class="catalog-section-title">3. Ring Platters &amp; Traditional Thals</h2>
+        <!-- SECTION 3: ENGAGEMENT RING PLATTERS -->
+        <h2 class="catalog-section-title">3. Engagement Ring Platters</h2>
         <div class="product-grid">
 
             <div class="catalog-card" data-category="platters" data-product="Bespoke Floral Ring Platter Set" data-price="Starting ₹2,800">
                 <div class="card-img-box">
-                    <img src="images/ring_platter.png" alt="Bespoke Floral Ring Platter Set">
+                    <img src="images/ring_platters/ring_platter.png" alt="Bespoke Floral Ring Platter Set">
                     <span class="card-price-tag">From ₹2,800</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Engagement Ring Ceremony</span>
@@ -1397,7 +1849,7 @@
 
             <div class="catalog-card" data-category="platters" data-product="Royal Pearl & Velvet Engagement Ring Platter" data-price="Starting ₹3,400">
                 <div class="card-img-box">
-                    <img src="images/ring_platter2.png" alt="Royal Pearl & Velvet Engagement Ring Platter">
+                    <img src="images/ring_platters/ring_platter2.png" alt="Royal Pearl & Velvet Engagement Ring Platter">
                     <span class="card-price-tag">From ₹3,400</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Engagement Ring Ceremony &amp; Sagai</span>
@@ -1406,28 +1858,47 @@
                 <div class="card-specs">💍 Includes: Pearl &amp; Velvet Tray, Dual Ring Box, Custom Acrylic Monogram</div>
             </div>
 
-            <div class="catalog-card" data-category="wedding" data-product="Royal Brass Filigree Thal Set" data-price="Starting ₹3,500">
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- SECTION 4: GOURMET DRY FRUIT BOXES COLLECTION -->
+        <h2 class="catalog-section-title" style="margin-top: 10px;">4. Gourmet Dry Fruit Boxes Collection</h2>
+        <div class="product-grid">
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-boxes" data-product="Royal Velvet Dual Partition Dry Fruit Box" data-price="Starting ₹1,850">
                 <div class="card-img-box">
-                    <img src="images/thals_trays.png" alt="Royal Brass Filigree Thal Set">
-                    <span class="card-price-tag">From ₹3,500</span>
+                    <img src="images/dry_fruits/dry_fruits_box/Box1.jpeg" alt="Royal Velvet Dual Partition Dry Fruit Gift Box">
+                    <span class="card-price-tag">From ₹1,850</span>
                 </div>
-                <span class="suggestion-badge">💡 Suggested For: Traditional Weddings &amp; Festivals</span>
-                <h3 class="card-title">Royal Brass Filigree Thal Set</h3>
-                <p class="card-desc">Handcrafted traditional Indian decorative thal with gold lace trimming, crystal jars, and artisan confectionery containers.</p>
-                <div class="card-specs">⚜️ Includes: 1 Brass Thal + 3 Crystal Confectionery Jars</div>
+                <span class="suggestion-badge">💡 Suggested For: Festive &amp; Wedding Favor Box</span>
+                <h3 class="card-title">Royal Velvet Dual Partition Dry Fruit Gift Box (Variant 1)</h3>
+                <p class="card-desc">Handcrafted rigid keepsake gift box featuring rich maroon velvet, gold foil trim, and compartmentalized slots for premium almonds, cashews, and raisins.</p>
+                <div class="card-specs">🍱 Includes: Compartmentalized Box, Jumbo Almonds &amp; Cashews (400g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-boxes" data-product="Opulent Satin & Gold 4-Section Dry Fruit Chest" data-price="Starting ₹2,200">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_box/Box2.jpeg" alt="Opulent Satin & Gold 4-Section Dry Fruit Chest">
+                    <span class="card-price-tag">From ₹2,200</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: VIP Corporate &amp; Festive Gifting</span>
+                <h3 class="card-title">Opulent Satin &amp; Gold 4-Section Dry Fruit Chest (Variant 2)</h3>
+                <p class="card-desc">Luxury 4-grid presentation box lined with gold foil embossing, housing hand-selected Afghan pistachios, roasted cashews, walnuts, and dried figs.</p>
+                <div class="card-specs">👑 Includes: 4-Grid Rigid Box, Pistachios, Cashews, Walnuts &amp; Figs (600g)</div>
             </div>
 
         </div>
 
         <div class="page-break"></div>
 
-        <!-- SECTION 4: GOURMET DRY FRUITS & CRAFT PACKAGING SUITE -->
-        <h2 class="catalog-section-title" style="margin-top: 10px;">4. Gourmet Dry Fruits &amp; Craft Packaging Suite</h2>
+        <!-- SECTION 5: LUXURY DRY FRUIT PRESENTATION PLATTERS -->
+        <h2 class="catalog-section-title" style="margin-top: 10px;">5. Luxury Dry Fruit Presentation Platters</h2>
         <div class="product-grid">
 
-            <div class="catalog-card" data-category="dryfruits" data-product="Luxury Dry Fruit & Gold Tray" data-price="Starting ₹2,500">
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Luxury Dry Fruit & Gold Tray" data-price="Starting ₹2,500">
                 <div class="card-img-box">
-                    <img src="images/dry_fruits_gold.png" alt="Luxury Dry Fruit & Gold Tray">
+                    <img src="images/dry_fruits/dry_fruits_gold.png" alt="Luxury Dry Fruit & Gold Tray">
                     <span class="card-price-tag">From ₹2,500</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Royal Dry Fruit Gifting</span>
@@ -1436,9 +1907,163 @@
                 <div class="card-specs">🌿 Contents: Almonds, Cashews, Afghan Pistachios (600g Total)</div>
             </div>
 
-            <div class="catalog-card" data-category="dryfruits" data-product="Saffron Honey Roasted Cashew Jars" data-price="₹1,850">
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Imperial Gold Filigree Dry Fruit Platter" data-price="Starting ₹2,600">
                 <div class="card-img-box">
-                    <img src="images/hero_hamper.png" alt="Saffron Honey Roasted Cashew Jars">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates1.jpeg" alt="Imperial Gold Filigree Dry Fruit Presentation Platter">
+                    <span class="card-price-tag">From ₹2,600</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Wedding Trousseau &amp; Sagai Ceremonies</span>
+                <h3 class="card-title">Imperial Gold Filigree Dry Fruit Platter (Style 1)</h3>
+                <p class="card-desc">Ornate golden filigree border tray filled with premium dry fruits arranged in an intricate traditional wedding pattern.</p>
+                <div class="card-specs">🍽️ Includes: Brass Filigree Platter, Premium Roasted Nut Selection (750g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Royal Beaded Gold Border Dry Fruit Thal" data-price="Starting ₹2,800">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates2.jpeg" alt="Royal Beaded Gold Border Dry Fruit Thal">
+                    <span class="card-price-tag">From ₹2,800</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Grand Wedding Ceremony &amp; Return Favors</span>
+                <h3 class="card-title">Royal Beaded Gold Border Dry Fruit Thal (Style 2)</h3>
+                <p class="card-desc">Elegant round metal thal decorated with handcrafted gold beadwork and plush velvet lining for an opulent dry fruit display.</p>
+                <div class="card-specs">⚜️ Includes: Beaded Gold Thal, Jumbo Cashews, Pistachios &amp; Almonds (800g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Vintage Brass Floral Cutout Dry Fruit Tray" data-price="Starting ₹3,100">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates3.jpeg" alt="Vintage Brass Floral Cutout Dry Fruit Tray">
+                    <span class="card-price-tag">From ₹3,100</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Royal Bridal Trousseau &amp; VIP Welcome</span>
+                <h3 class="card-title">Vintage Brass Floral Cutout Dry Fruit Tray (Style 3)</h3>
+                <p class="card-desc">Intricately cut brass tray with floral jaali borders, showcasing premium Iranian pistachios and saffron-roasted cashews.</p>
+                <div class="card-specs">🌸 Includes: Brass Jaali Tray, Saffron Almonds &amp; Honey Cashews (850g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Crown Gold Lattice Square Dry Fruit Platter" data-price="Starting ₹2,950">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates4.jpeg" alt="Crown Gold Lattice Square Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹2,950</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Festive Celebrations &amp; Sangeet Ceremonies</span>
+                <h3 class="card-title">Crown Gold Lattice Square Dry Fruit Platter (Style 4)</h3>
+                <p class="card-desc">Premium square tray with raised gold lattice handles and crystal bowl inserts, perfect for luxury wedding distributions.</p>
+                <div class="card-specs">👑 Includes: Lattice Gold Frame, 4 Crystal Jars, Nut Assortment (700g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Mirror-Bottomed Filigree Dry Fruit Platter" data-price="Starting ₹3,400">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates5.jpeg" alt="Mirror-Bottomed Filigree Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹3,400</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: High-Profile Executive &amp; Wedding Gifting</span>
+                <h3 class="card-title">Mirror-Bottomed Filigree Dry Fruit Platter (Style 5)</h3>
+                <p class="card-desc">Beveled mirror base platter surrounded by ornate brass scrollwork, designed to amplify the rich colors of gourmet dry fruits.</p>
+                <div class="card-specs">🪞 Includes: Beveled Mirror Tray, Brass Trim, Grade-A Nuts (900g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Golden Sunburst Decorative Dry Fruit Platter" data-price="Starting ₹2,750">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates6.jpeg" alt="Golden Sunburst Decorative Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹2,750</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Diwali &amp; New Year Corporate Hampers</span>
+                <h3 class="card-title">Golden Sunburst Decorative Dry Fruit Platter (Style 6)</h3>
+                <p class="card-desc">Radiating sunburst motif brass platter with specialized partitions for exotic dried fruits and stuffed dates.</p>
+                <div class="card-specs">☀️ Includes: Sunburst Brass Base, Stuffed Medjool Dates &amp; Nuts (750g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Regal Velvet & Pearl Rimmed Dry Fruit Thal" data-price="Starting ₹3,250">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates7.jpeg" alt="Regal Velvet & Pearl Rimmed Dry Fruit Thal">
+                    <span class="card-price-tag">From ₹3,250</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Engagement Ring &amp; Trousseau Trays</span>
+                <h3 class="card-title">Regal Velvet &amp; Pearl Rimmed Dry Fruit Thal (Style 7)</h3>
+                <p class="card-desc">Plush emerald velvet thal wrapped in freshwater pearl trimmings, featuring gourmet roasted almonds and macadamia nuts.</p>
+                <div class="card-specs">🦪 Includes: Pearl Rimmed Velvet Thal, Gourmet Macadamia &amp; Almonds (800g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Traditional Meenakari Floral Dry Fruit Platter" data-price="Starting ₹2,850">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates8.jpeg" alt="Traditional Meenakari Floral Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹2,850</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Traditional Indian Weddings &amp; Festival Gifting</span>
+                <h3 class="card-title">Traditional Meenakari Floral Dry Fruit Platter (Style 8)</h3>
+                <p class="card-desc">Hand-painted Meenakari artwork on brass plating with vibrant floral motifs and sectioned compartments.</p>
+                <div class="card-specs">🎨 Includes: Meenakari Brass Platter, 4 Partitioned Dry Fruit Sections (750g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Royal Crown Crested Oval Dry Fruit Platter" data-price="Starting ₹3,500">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates9.jpeg" alt="Royal Crown Crested Oval Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹3,500</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Luxury Festival Hamper Centerpiece</span>
+                <h3 class="card-title">Royal Crown Crested Oval Dry Fruit Platter (Style 9)</h3>
+                <p class="card-desc">Oval brass tray accented with royal crown handles and velvet lining, laden with premium Chilean walnuts and pine nuts.</p>
+                <div class="card-specs">👑 Includes: Crown Oval Tray, Pine Nuts, Walnuts &amp; Cashews (950g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Artisanal Wood & Brass Inlay Dry Fruit Platter" data-price="Starting ₹3,150">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates10.jpeg" alt="Artisanal Wood & Brass Inlay Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹3,150</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Bridal Room Welcome &amp; Housewarming</span>
+                <h3 class="card-title">Artisanal Wood &amp; Brass Inlay Dry Fruit Platter (Style 10)</h3>
+                <p class="card-desc">Solid teakwood tray inlaid with polished brass arabesque patterns and crystal compartment covers.</p>
+                <div class="card-specs">🪵 Includes: Teakwood Brass Tray, Airtight Glass Covers (800g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Heritage Rose Gold Embossed Dry Fruit Thal" data-price="Starting ₹2,900">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates11.jpeg" alt="Heritage Rose Gold Embossed Dry Fruit Thal">
+                    <span class="card-price-tag">From ₹2,900</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Reception &amp; Wedding Favours</span>
+                <h3 class="card-title">Heritage Rose Gold Embossed Dry Fruit Thal (Style 11)</h3>
+                <p class="card-desc">Contemporary rose gold finished aluminum thal with deep relief embossing, holding roasted cashews and pistachios.</p>
+                <div class="card-specs">🌹 Includes: Rose Gold Thal, Rose-Petal Dusted Nuts (750g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Crystal Glass & Gold Tiered Dry Fruit Platter" data-price="Starting ₹3,600">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates12.jpeg" alt="Crystal Glass & Gold Tiered Dry Fruit Platter">
+                    <span class="card-price-tag">From ₹3,600</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Luxury Wedding Trousseau Presentation</span>
+                <h3 class="card-title">Crystal Glass &amp; Gold Tiered Dry Fruit Platter (Style 12)</h3>
+                <p class="card-desc">High-clarity cut glass platter featuring 24K gold rim detailing, displaying hand-selected dry fruits and silver-foiled nuts.</p>
+                <div class="card-specs">💎 Includes: Gold-Rimmed Cut Glass Platter, Silver Foil Almonds (1kg)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Modernist Hexagonal Gold Metal Dry Fruit Tray" data-price="Starting ₹3,300">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates13.jpeg" alt="Modernist Hexagonal Gold Metal Dry Fruit Tray">
+                    <span class="card-price-tag">From ₹3,300</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Festive Housewarming &amp; Anniversary Gifts</span>
+                <h3 class="card-title">Modernist Hexagonal Gold Metal Dry Fruit Tray (Style 13)</h3>
+                <p class="card-desc">Geometric 6-sided metal wireframe tray in champagne gold finish with removable velvet-lined dish inserts.</p>
+                <div class="card-specs">⬡ Includes: Hexagonal Wireframe Tray, Removable Inserts (850g)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Grand Monarch Brass Multi-Tier Dry Fruit Tower" data-price="Starting ₹3,800">
+                <div class="card-img-box">
+                    <img src="images/dry_fruits/dry_fruits_plates/dry_fruit_plates14.jpeg" alt="Grand Monarch Brass Multi-Tier Dry Fruit Tower">
+                    <span class="card-price-tag">From ₹3,800</span>
+                </div>
+                <span class="suggestion-badge">💡 Suggested For: Supreme Royal VIP Trousseau &amp; Gifting</span>
+                <h3 class="card-title">Grand Monarch Brass Multi-Tier Dry Fruit Tower (Style 14)</h3>
+                <p class="card-desc">Flagship multi-tiered brass presentation stand with ornate center pillar, displaying an exquisite grand selection of nuts and dried berries.</p>
+                <div class="card-specs">👑 Includes: Multi-Tier Brass Stand, Full VIP Nut &amp; Berry Suite (1.2kg)</div>
+            </div>
+
+            <div class="catalog-card" data-category="dryfruits dryfruit-plates" data-product="Saffron Honey Roasted Cashew Jars" data-price="₹1,850">
+                <div class="card-img-box">
+                    <img src="images/hampers/hero_hamper.png" alt="Saffron Honey Roasted Cashew Jars">
                     <span class="card-price-tag">₹1,850 / Set</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Gourmet Roasted Delicacies</span>
@@ -1447,9 +2072,15 @@
                 <div class="card-specs">🍯 Glaze: Kashmir Saffron &amp; Pure Honey</div>
             </div>
 
+        </div>
+
+        <!-- SECTION 6: CRAFT PACKAGING & WRAPPING SUITE -->
+        <h2 class="catalog-section-title" style="margin-top: 40px;">6. Craft Packaging &amp; Wrapping Suite</h2>
+        <div class="product-grid">
+
             <div class="catalog-card" data-category="wrapping" data-product="Raw Silk Velvet Wrapping Suite" data-price="Starting ₹1,200">
                 <div class="card-img-box">
-                    <img src="images/packaging_craft.png" alt="Raw Silk Velvet & Craft Wrapping Suite">
+                    <img src="images/packaging/packaging_craft.png" alt="Raw Silk Velvet & Craft Wrapping Suite">
                     <span class="card-price-tag">From ₹1,200</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: DIY Designers &amp; Luxury Wrapping</span>
@@ -1460,7 +2091,7 @@
 
             <div class="catalog-card" data-category="corporate" data-product="Custom Laser Monogram Slab" data-price="₹2,200">
                 <div class="card-img-box">
-                    <img src="images/ring_platter.png" alt="Custom Laser Monogram Slab (500g)">
+                    <img src="images/ring_platters/ring_platter.png" alt="Custom Laser Monogram Slab (500g)">
                     <span class="card-price-tag">₹2,200 / Slab</span>
                 </div>
                 <span class="suggestion-badge">💡 Suggested For: Personalized Initials &amp; Dates</span>
@@ -1471,53 +2102,55 @@
 
         </div>
 
-        <!-- SECTION 5: PRICING MATRIX TABLE -->
-        <h2 class="catalog-section-title">5. Assorted Luxury Box &amp; Bulk Pricing Matrix</h2>
-        <table class="pricing-table">
-            <thead>
-                <tr>
-                    <th>Box / Hamper Tier</th>
-                    <th>Contents Included</th>
-                    <th>Packaging Style</th>
-                    <th>Price / Unit</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>Classic Assortment (Box of 8)</strong></td>
-                    <td>8 Assorted Truffles &amp; Pralines</td>
-                    <td>Rigid Matte Black Gold Foil Box</td>
-                    <td><strong style="color:var(--gold);">₹1,150</strong></td>
-                </tr>
-                <tr>
-                    <td><strong>Royal Grand Box (Box of 16)</strong></td>
-                    <td>16 Handcrafted Truffles + Nut Barks</td>
-                    <td>Espresso Brown Velvet Trunk</td>
-                    <td><strong style="color:var(--gold);">₹2,200</strong></td>
-                </tr>
-                <tr>
-                    <td><strong>Imperia Signature Chest (24 Pcs)</strong></td>
-                    <td>24 Premium Truffles, Barks &amp; Gold Slabs</td>
-                    <td>Opulent Hardtop Monogrammed Chest</td>
-                    <td><strong style="color:var(--gold);">₹3,500</strong></td>
-                </tr>
-                <tr>
-                    <td><strong>Wedding Favors Bulk (50+ Units)</strong></td>
-                    <td>Custom 4-Piece Favors with Name Tags</td>
-                    <td>Velvet Drawstring Pouch / Mini Box</td>
-                    <td><strong style="color:var(--gold);">₹380 / unit</strong></td>
-                </tr>
-                <tr>
-                    <td><strong>Corporate Executive Hamper (20+ Units)</strong></td>
-                    <td>Chocolate Slab, Jars &amp; Custom Plaque</td>
-                    <td>Leatherette Trunk with Corporate Logo</td>
-                    <td><strong style="color:var(--gold);">₹2,800 / unit</strong></td>
-                </tr>
-            </tbody>
-        </table>
+        <!-- SECTION 7: PRICING MATRIX TABLE -->
+        <h2 class="catalog-section-title">7. Assorted Luxury Box &amp; Bulk Pricing Matrix</h2>
+        <div class="pricing-table-wrap">
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Box / Hamper Tier</th>
+                        <th>Contents Included</th>
+                        <th>Packaging Style</th>
+                        <th>Price / Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Classic Assortment (Box of 8)</strong></td>
+                        <td>8 Assorted Truffles &amp; Pralines</td>
+                        <td>Rigid Matte Black Gold Foil Box</td>
+                        <td><strong style="color:var(--gold);">₹1,150</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Royal Grand Box (Box of 16)</strong></td>
+                        <td>16 Handcrafted Truffles + Nut Barks</td>
+                        <td>Espresso Brown Velvet Trunk</td>
+                        <td><strong style="color:var(--gold);">₹2,200</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Imperia Signature Chest (24 Pcs)</strong></td>
+                        <td>24 Premium Truffles, Barks &amp; Gold Slabs</td>
+                        <td>Opulent Hardtop Monogrammed Chest</td>
+                        <td><strong style="color:var(--gold);">₹3,500</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wedding Favors Bulk (50+ Units)</strong></td>
+                        <td>Custom 4-Piece Favors with Name Tags</td>
+                        <td>Velvet Drawstring Pouch / Mini Box</td>
+                        <td><strong style="color:var(--gold);">₹380 / unit</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Corporate Executive Hamper (20+ Units)</strong></td>
+                        <td>Chocolate Slab, Jars &amp; Custom Plaque</td>
+                        <td>Leatherette Trunk with Corporate Logo</td>
+                        <td><strong style="color:var(--gold);">₹2,800 / unit</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
 
-        <!-- SECTION 6: 5-STEP BESPOKE MATRIX -->
-        <h2 class="catalog-section-title">6. 5-Step Bespoke Customization Process</h2>
+        <!-- SECTION 8: 5-STEP BESPOKE MATRIX -->
+        <h2 class="catalog-section-title">8. 5-Step Bespoke Customization Process</h2>
         <div class="steps-grid">
             <div class="step-card">
                 <div class="step-num">01</div>
@@ -1587,8 +2220,9 @@
                         const filter = tab.getAttribute('data-filter');
 
                         cards.forEach(card => {
-                            const category = card.getAttribute('data-category');
-                            if (filter === 'all' || category === filter) {
+                            const categoryAttr = card.getAttribute('data-category') || '';
+                            const categories = categoryAttr.split(' ');
+                            if (filter === 'all' || categories.includes(filter) || categoryAttr.includes(filter)) {
                                 card.style.display = 'flex';
                                 card.style.opacity = '1';
                             } else {
@@ -1605,7 +2239,8 @@
             // 3. LIVE SEARCH & SORT CONTROLS
             try {
                 const searchInput = document.getElementById('catalog-search-input');
-                const cards = document.querySelectorAll('.catalog-card');
+                const sortSelect = document.getElementById('catalog-sort-select');
+                const cards = Array.from(document.querySelectorAll('.catalog-card'));
 
                 if (searchInput) {
                     searchInput.addEventListener('input', () => {
@@ -1625,8 +2260,57 @@
                         });
                     });
                 }
+
+                if (sortSelect) {
+                    sortSelect.addEventListener('change', () => {
+                        const value = sortSelect.value;
+                        const grids = document.querySelectorAll('.product-grid');
+                        grids.forEach(grid => {
+                            const gridCards = Array.from(grid.querySelectorAll('.catalog-card'));
+                            gridCards.sort((a, b) => {
+                                const parsePrice = (card) => {
+                                    const raw = card.getAttribute('data-price') || card.querySelector('.card-price-tag')?.textContent || '0';
+                                    const num = raw.replace(/[^0-9]/g, '');
+                                    return parseInt(num, 10) || 0;
+                                };
+                                const titleA = (a.getAttribute('data-product') || a.querySelector('.card-title')?.textContent || '').trim();
+                                const titleB = (b.getAttribute('data-product') || b.querySelector('.card-title')?.textContent || '').trim();
+
+                                if (value === 'price-low') {
+                                    return parsePrice(a) - parsePrice(b);
+                                } else if (value === 'price-high') {
+                                    return parsePrice(b) - parsePrice(a);
+                                } else if (value === 'name') {
+                                    return titleA.localeCompare(titleB);
+                                }
+                                return 0;
+                            });
+                            gridCards.forEach(c => grid.appendChild(c));
+                        });
+                    });
+                }
             } catch (err) {
-                console.error('[SG Chocochii Error in Live Search]:', err);
+                console.error('[SG Chocochii Error in Live Search/Sort]:', err);
+            }
+
+            // 4. PRINT PDF HANDLERS - GUARANTEE ALL CARDS & SECTIONS PRINT IN ORDER
+            try {
+                window.addEventListener('beforeprint', () => {
+                    const cards = document.querySelectorAll('.catalog-card');
+                    cards.forEach(card => {
+                        card.style.display = 'flex';
+                        card.style.opacity = '1';
+                    });
+                });
+
+                window.addEventListener('afterprint', () => {
+                    const activeTab = document.querySelector('.filter-tab.active');
+                    if (activeTab) {
+                        activeTab.click();
+                    }
+                });
+            } catch (err) {
+                console.error('[SG Chocochii Error in Print Handlers]:', err);
             }
         });
     </script>
